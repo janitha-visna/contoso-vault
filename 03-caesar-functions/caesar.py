@@ -1,24 +1,38 @@
 ALPHABET_SIZE = 26
 
 
-# Shift a single character
+# Step 1: Shift a single character
 def shift_char(character: str, key: int) -> str:
 
     if "a" <= character <= "z":
+
         shifted_position = ord(character) + key
-        shifted_position = (shifted_position - ord("a")) % ALPHABET_SIZE
-        return chr(shifted_position + ord("a"))
+
+        if shifted_position > ord("z"):
+            shifted_position -= ALPHABET_SIZE
+
+        if shifted_position < ord("a"):
+            shifted_position += ALPHABET_SIZE
+
+        return chr(shifted_position)
 
     elif "A" <= character <= "Z":
+
         shifted_position = ord(character) + key
-        shifted_position = (shifted_position - ord("A")) % ALPHABET_SIZE
-        return chr(shifted_position + ord("A"))
+
+        if shifted_position > ord("Z"):
+            shifted_position -= ALPHABET_SIZE
+
+        if shifted_position < ord("A"):
+            shifted_position += ALPHABET_SIZE
+
+        return chr(shifted_position)
 
     else:
         return character
 
 
-# Encrypt the entire message
+# Step 2: Encrypt the entire message
 def encrypt(message: str, key: int) -> str:
 
     ciphertext = ""
@@ -29,30 +43,39 @@ def encrypt(message: str, key: int) -> str:
     return ciphertext
 
 
-# Decrypt the entire message
-def decrypt(message: str, key: int) -> str:
+# Step 3: Decrypt the entire message
+def decrypt(ciphertext: str, key: int) -> str:
 
-    plaintext = ""
-
-    for character in message:
-        plaintext += shift_char(character, -key)
-
-    return plaintext
+    return encrypt(ciphertext, -key)
 
 
-# Main program
-message = input("Enter your message: ")
-key = int(input("Enter encryption key: "))
+# Step 4: Main program
+message: str = input("Message: ")
+key: int = int(input("Key: "))
 
-ciphertext = encrypt(message, key)
+ciphertext: str = encrypt(message, key)
 
-print("Encrypted message:", ciphertext)
+print("Ciphertext:", ciphertext)
 
-plaintext = decrypt(ciphertext, key)
+plaintext: str = decrypt(ciphertext, key)
 
-print("Decrypted message:", plaintext)
+print("Plaintext:", plaintext)
 
-# Verify round trip
 assert plaintext == message
 
-print("Round-trip verification successful!")
+
+# print(shift_char("A", 3))
+# print(shift_char("z", 1))
+# print(shift_char("Y", 25))
+# print(shift_char("c", -3))
+# print(shift_char("7", 5))
+# print(shift_char(" ", 3))
+
+
+# print(encrypt("Meet at Contoso HQ!", 3))
+# print(encrypt("Contoso HQ", 25))
+# print(encrypt("Contoso HQ", 0))
+
+
+# print(decrypt("Phhw dw Frqwrvr KT!", 3))
+# print(decrypt("Ydaqz ynmd 42, qnnl 7.", 25))
