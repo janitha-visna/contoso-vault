@@ -1,81 +1,62 @@
-ALPHABET_SIZE = 26
 
 
-# Step 1: Shift a single character
+# Declare and initialise variables
+ALPHABET_SIZE: int = 26
+cipher_text: str = ""
+plain_text: str = ""
+message: str = ""
+key: int = 0
+key_input: str = ""
+
+
+# Functions to shift a character by key value
 def shift_char(character: str, key: int) -> str:
+    shifted: int = 0
+    position: int = 0
+    shifted_position: int = 0
 
-    if "a" <= character <= "z":
+    # Encrypt UpperCase characters (A to Z)
+    if character.isupper() and character.isalpha():
+        position = ord(character) - ord("A")
+        shifted_position = (position + key) % ALPHABET_SIZE
+        shifted = ord("A") + shifted_position
+        return chr(shifted)
 
-        shifted_position = ord(character) + key
+    # Encrypt LowerCase characters (a to z)
+    elif character.isalpha():
+        position = ord(character) - ord("a")
+        shifted_position = (position + key) % ALPHABET_SIZE
+        shifted = ord("a") + shifted_position
+        return chr(shifted)
 
-        if shifted_position > ord("z"):
-            shifted_position -= ALPHABET_SIZE
-
-        if shifted_position < ord("a"):
-            shifted_position += ALPHABET_SIZE
-
-        return chr(shifted_position)
-
-    elif "A" <= character <= "Z":
-
-        shifted_position = ord(character) + key
-
-        if shifted_position > ord("Z"):
-            shifted_position -= ALPHABET_SIZE
-
-        if shifted_position < ord("A"):
-            shifted_position += ALPHABET_SIZE
-
-        return chr(shifted_position)
-
+   
     else:
         return character
 
 
-# Step 2: Encrypt the entire message
+# Function to encrypt and decrypt the message
 def encrypt(message: str, key: int) -> str:
-
-    ciphertext = ""
-
+    cipher_text: str = ""
     for character in message:
-        ciphertext += shift_char(character, key)
+        cipher_text += shift_char(character, key)
+    return cipher_text
 
-    return ciphertext
 
-
-# Step 3: Decrypt the entire message
 def decrypt(ciphertext: str, key: int) -> str:
-
     return encrypt(ciphertext, -key)
 
 
-# Step 4: Main program
-message: str = input("Message: ")
-key: int = int(input("Key: "))
+# Read inputs
+message = input("Message: ")
+key_input = input("Key: ")
 
-ciphertext: str = encrypt(message, key)
+# Call functions and get the encrypted and decrypted messages
+cipher_text = encrypt(message, int(key_input))
+plain_text = decrypt(cipher_text, int(key_input))
 
-print("Ciphertext:", ciphertext)
+# Display final outputs
+print("Ciphertext: " + cipher_text)
+print("Plaintext: " + plain_text)
 
-plaintext: str = decrypt(ciphertext, key)
-
-print("Plaintext:", plaintext)
-
-assert plaintext == message
-
-
-# print(shift_char("A", 3))
-# print(shift_char("z", 1))
-# print(shift_char("Y", 25))
-# print(shift_char("c", -3))
-# print(shift_char("7", 5))
-# print(shift_char(" ", 3))
-
-
-# print(encrypt("Meet at Contoso HQ!", 3))
-# print(encrypt("Contoso HQ", 25))
-# print(encrypt("Contoso HQ", 0))
-
-
-# print(decrypt("Phhw dw Frqwrvr KT!", 3))
-# print(decrypt("Ydaqz ynmd 42, qnnl 7.", 25))
+# Check whether both the encrypted and decrypted messages are the same or not
+assert plain_text == message, "Assertion Failed"
